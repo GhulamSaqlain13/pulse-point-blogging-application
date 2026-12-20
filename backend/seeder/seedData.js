@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 import { User } from "../models/userSchema.js";
 import { Blog } from "../models/blogSchema.js";
 
-dotenv.config({ path: "./config/config.env" });
+dotenv.config();
 
 // Sample images from Unsplash (public URLs)
 const IMAGES = {
