@@ -15,13 +15,13 @@ const SideBar = ({ component, setComponent }) => {
   const handleLogout = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await api.get("/api/v1/user/logout");
-      toast.success(data.message);
+      await api.get("/api/v1/user/logout");
     } catch (error) {
       // Ignore error - still logout locally
     }
     // Always clear local state regardless of API result
     setIsAuthenticated(false);
+    toast.success("Logged out successfully");
     navigateTo("/");
   };
   const goToHome = () => {
