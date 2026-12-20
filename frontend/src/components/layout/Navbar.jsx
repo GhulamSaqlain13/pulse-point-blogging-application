@@ -29,12 +29,13 @@ const Navbar = () => {
     e.preventDefault();
     try {
       const { data } = await api.get("/api/v1/user/logout");
-      setIsAuthenticated(false);
       toast.success(data.message);
-      navigate("/");
     } catch (error) {
-      toast.error(error.response?.data?.message || "Logout failed");
+      // Ignore error - still logout locally
     }
+    // Always clear local state regardless of API result
+    setIsAuthenticated(false);
+    navigate("/");
   };
 
   if (isDashboard) return null;
