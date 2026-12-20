@@ -1,7 +1,7 @@
 import { catchAsyncErrors } from "../middlewares/catchAsyncErrors.js";
 import ErrorHandler from "../middlewares/errors.js";
 import { User } from "../models/userSchema.js";
-import { sendToken } from "../utils/JWTtoken.js";
+import { sendToken } from "../utils/jwtToken.js";
 import cloudinary from "cloudinary";
 
 export const register = catchAsyncErrors(async (req, res, next) => {
