@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Context } from "../../main";
-import axios from "axios";
+import api from "../../config/axios";
 import { AuthorCard } from "../ui";
 
 const AllAuthors = () => {
@@ -11,10 +11,7 @@ const AllAuthors = () => {
   useEffect(() => {
     const fetchAuthors = async () => {
       try {
-        const { data } = await axios.get(
-          "http://localhost:8000/api/v1/user/authors",
-          { withCredentials: true }
-        );
+        const { data } = await api.get("/api/v1/user/authors");
         setAuthors(data.authors);
       } catch (error) {
         console.error("Failed to fetch authors:", error);

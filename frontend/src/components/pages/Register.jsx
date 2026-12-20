@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Context } from "../../main";
-import axios from "axios";
+import api from "../../config/axios";
 import toast from "react-hot-toast";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
@@ -42,14 +42,9 @@ const Register = () => {
     formData.append("avatar", avatar);
 
     try {
-      const { data } = await axios.post(
-        "http://localhost:8000/api/v1/user/register",
-        formData,
-        {
-          withCredentials: true,
-          headers: { "Content-Type": "multipart/form-data" },
-        }
-      );
+      const { data } = await api.post("/api/v1/user/register", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
       toast.success(data.message);
       navigate("/login");
     } catch (error) {

@@ -1,7 +1,7 @@
 import React, { useContext, useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Context } from "../../main";
-import axios from "axios";
+import api from "../../config/axios";
 import {
   BlogCard,
   TrendCard,
@@ -27,10 +27,7 @@ const Home = () => {
   useEffect(() => {
     const fetchAuthors = async () => {
       try {
-        const { data } = await axios.get(
-          "http://localhost:8000/api/v1/user/authors",
-          { withCredentials: true }
-        );
+        const { data } = await api.get("/api/v1/user/authors");
         setAuthors(data.authors || []);
       } catch (error) {
         console.log("Error fetching authors:", error);

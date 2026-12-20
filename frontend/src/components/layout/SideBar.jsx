@@ -5,7 +5,7 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { FaArrowLeft } from "react-icons/fa6";
 import { CiLight } from "react-icons/ci";
 import { MdDarkMode } from "react-icons/md";
-import axios from "axios";
+import api from "../../config/axios";
 import toast from "react-hot-toast";
 
 const SideBar = ({ component, setComponent }) => {
@@ -15,10 +15,7 @@ const SideBar = ({ component, setComponent }) => {
   const handleLogout = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await axios.get(
-        "http://localhost:8000/api/v1/user/logout",
-        { withCredentials: true }
-      );
+      const { data } = await api.get("/api/v1/user/logout");
       setIsAuthenticated(false);
       toast.success(data.message);
       navigateTo("/");

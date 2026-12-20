@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../config/axios";
 import React, { useEffect, useState } from "react";
 import { BeatLoader } from "react-spinners";
 
@@ -6,10 +6,7 @@ const PopularAuthors = () => {
   const [authors, setAuthors] = useState([]);
   useEffect(() => {
     const fetchAuthors = async () => {
-      const { data } = await axios.get(
-        "http://localhost:8000/api/v1/user/authors",
-        { withCredentials: true }
-      );
+      const { data } = await api.get("/api/v1/user/authors");
       setAuthors(data.authors);
     };
     fetchAuthors();

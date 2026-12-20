@@ -1,7 +1,7 @@
 import React, { useState, useContext, useEffect } from "react";
 import { Context } from "../../main";
 import { Navigate, useParams } from "react-router-dom";
-import axios from "axios";
+import api from "../../config/axios";
 import { Chip, Avatar } from "../ui";
 import Button from "../ui/Button";
 import { TwitterIcon, LinkedInIcon, LinkIcon, BookmarkIcon } from "../ui/Icons";
@@ -16,10 +16,7 @@ const SingleBlog = () => {
   useEffect(() => {
     const getSingleBlog = async () => {
       try {
-        const { data } = await axios.get(
-          `http://localhost:8000/api/v1/blog/singleblog/${id}`,
-          { withCredentials: true }
-        );
+        const { data } = await api.get(`/api/v1/blog/singleblog/${id}`);
         setBlog(data.blog);
       } catch (error) {
         setBlog({});

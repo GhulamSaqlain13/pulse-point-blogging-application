@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../config/axios";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../ui/Button";
@@ -54,14 +54,9 @@ const CreateBlog = () => {
     if (paraThreeImage) formData.append("paraThreeImage", paraThreeImage);
 
     try {
-      const { data } = await axios.post(
-        "http://localhost:8000/api/v1/blog/post",
-        formData,
-        {
-          withCredentials: true,
-          headers: { "Content-Type": "multipart/form-data" },
-        }
-      );
+      const { data } = await api.post("/api/v1/blog/post", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
       // Reset form
       setTitle("");
       setIntro("");

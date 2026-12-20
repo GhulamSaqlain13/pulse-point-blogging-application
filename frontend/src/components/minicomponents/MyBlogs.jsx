@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext } from "react";
-import axios from "axios";
+import api from "../../config/axios";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import Button from "../ui/Button";
@@ -13,10 +13,7 @@ const MyBlogs = () => {
   useEffect(() => {
     const fetchMyBlogs = async () => {
       try {
-        const { data } = await axios.get(
-          "http://localhost:8000/api/v1/blog/myblogs",
-          { withCredentials: true }
-        );
+        const { data } = await api.get("/api/v1/blog/myblogs");
         setMyBlogs(data.blogs);
       } catch (error) {
         console.error("Failed to fetch blogs:", error);
@@ -29,10 +26,7 @@ const MyBlogs = () => {
 
   const deleteBlogHandler = async (id) => {
     try {
-      const res = await axios.delete(
-        `http://localhost:8000/api/v1/blog/delete/${id}`,
-        { withCredentials: true }
-      );
+      const res = await api.delete(`/api/v1/blog/delete/${id}`);
       toast.success(res.data.message);
       setMyBlogs((prevBlogs) => prevBlogs.filter((blog) => blog._id !== id));
     } catch (err) {

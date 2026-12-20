@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Context } from "../../main";
-import axios from "axios";
+import api from "../../config/axios";
 import toast from "react-hot-toast";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
@@ -17,14 +17,9 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await axios.post(
-        "http://localhost:8000/api/v1/user/login",
-        { email, password, role },
-        {
-          withCredentials: true,
-          headers: { "Content-Type": "application/json" },
-        }
-      );
+      const { data } = await api.post("/api/v1/user/login", { email, password, role }, {
+        headers: { "Content-Type": "application/json" },
+      });
       toast.success(data.message);
       setIsAuthenticated(true);
       setUser(data.user);

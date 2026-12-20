@@ -11,7 +11,7 @@ import {
   Legend,
 } from "chart.js";
 import { Doughnut } from "react-chartjs-2";
-import axios from "axios";
+import api from "../../config/axios";
 
 ChartJS.register(
   CategoryScale,
@@ -31,10 +31,7 @@ const Chart = () => {
   useEffect(() => {
     const fetchMyBlogs = async () => {
       try {
-        const { data } = await axios.get(
-          "http://localhost:8000/api/v1/blog/myblogs",
-          { withCredentials: true }
-        );
+        const { data } = await api.get("/api/v1/blog/myblogs");
         setMyBlogs(data.blogs || []);
       } catch (error) {
         console.error("Failed to fetch blogs:", error);

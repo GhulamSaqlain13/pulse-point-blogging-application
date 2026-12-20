@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../config/axios";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams, useNavigate, Link } from "react-router-dom";
@@ -31,10 +31,7 @@ const UpdateBlog = () => {
   useEffect(() => {
     const fetchBlog = async () => {
       try {
-        const { data } = await axios.get(
-          `http://localhost:8000/api/v1/blog/singleblog/${id}`,
-          { withCredentials: true }
-        );
+        const { data } = await api.get(`/api/v1/blog/singleblog/${id}`);
         setTitle(data.blog.title || "");
         setIntro(data.blog.intro || "");
         setCategory(data.blog.category || "");
@@ -88,11 +85,7 @@ const UpdateBlog = () => {
     if (paraThreeImage) updatedBlog.append("paraThreeImage", paraThreeImage);
 
     try {
-      const { data } = await axios.put(
-        `http://localhost:8000/api/v1/blog/update/${id}`,
-        updatedBlog,
-        { withCredentials: true }
-      );
+      const { data } = await api.put(`/api/v1/blog/update/${id}`, updatedBlog);
       toast.success(data.message);
       navigate("/dashboard");
     } catch (error) {

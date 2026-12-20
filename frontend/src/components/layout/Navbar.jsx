@@ -1,7 +1,7 @@
 import React, { useState, useContext } from "react";
 import { useLocation, useNavigate, Link, NavLink } from "react-router-dom";
 import { Context } from "../../main";
-import axios from "axios";
+import api from "../../config/axios";
 import toast from "react-hot-toast";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
@@ -28,10 +28,7 @@ const Navbar = () => {
   const handleLogout = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await axios.get(
-        "http://localhost:8000/api/v1/user/logout",
-        { withCredentials: true }
-      );
+      const { data } = await api.get("/api/v1/user/logout");
       setIsAuthenticated(false);
       toast.success(data.message);
       navigate("/");

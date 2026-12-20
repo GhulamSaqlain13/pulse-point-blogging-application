@@ -8,7 +8,7 @@ import Chart from "../minicomponents/Chart";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
 import { GridIcon, PlusIcon, ChartIcon, UserIcon, SunIcon, MoonIcon, LogoutIcon } from "../ui/Icons";
-import axios from "axios";
+import api from "../../config/axios";
 import toast from "react-hot-toast";
 
 const Dashboard = () => {
@@ -19,10 +19,7 @@ const Dashboard = () => {
 
   const handleLogout = async () => {
     try {
-      const { data } = await axios.get(
-        "http://localhost:8000/api/v1/user/logout",
-        { withCredentials: true }
-      );
+      const { data } = await api.get("/api/v1/user/logout");
       setIsAuthenticated(false);
       toast.success(data.message);
       navigate("/");

@@ -13,7 +13,7 @@ import Register from "./components/pages/Register";
 import Login from "./components/pages/Login";
 import AllAuthors from "./components/pages/AllAuthors";
 import { Context } from "./main";
-import axios from "axios";
+import api from "./config/axios";
 import UpdateBlog from "./components/pages/UpdateBlog";
 
 // Layout wrapper to conditionally show Navbar/Footer
@@ -47,12 +47,7 @@ const App = () => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const { data } = await axios.get(
-          "http://localhost:8000/api/v1/user/myprofile",
-          {
-            withCredentials: true,
-          }
-        );
+        const { data } = await api.get("/api/v1/user/myprofile");
         setUser(data.user);
         setIsAuthenticated(true);
       } catch (error) {
@@ -63,10 +58,7 @@ const App = () => {
     };
     const fetchBlogs = async () => {
       try {
-        const { data } = await axios.get(
-          "http://localhost:8000/api/v1/blog/all",
-          { withCredentials: true }
-        );
+        const { data } = await api.get("/api/v1/blog/all");
         setBlogs(data.allBlogs);
       } catch (error) {
         setBlogs([]);
