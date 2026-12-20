@@ -56,7 +56,7 @@ const Chart = () => {
     datasets: [
       {
         data: [publishedBlogs.length, draftBlogs.length],
-        backgroundColor: ["var(--accent)", "var(--ink-3)"],
+        backgroundColor: ["#22c55e", "#f59e0b"],
         borderWidth: 0,
       },
     ],
