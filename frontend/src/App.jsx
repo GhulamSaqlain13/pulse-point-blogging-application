@@ -66,7 +66,7 @@ const App = () => {
     };
     fetchUser();
     fetchBlogs();
-  }, [isAuthenticated, user]);
+  }, []); // Run only once on mount
   return (
     <BrowserRouter>
       <AppLayout />
