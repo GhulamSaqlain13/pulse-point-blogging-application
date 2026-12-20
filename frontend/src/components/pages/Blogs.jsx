@@ -1,10 +1,10 @@
 import React, { useContext, useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Context } from "../../main";
-import { BlogCard, CategoryPill, categories } from "../ui";
+import { BlogCard, CategoryPill, categories, BlogCardSkeleton } from "../ui";
 
 const Blogs = () => {
-  const { blogs, searchQuery, setSearchQuery } = useContext(Context);
+  const { blogs, searchQuery, setSearchQuery, loading } = useContext(Context);
   const [searchParams, setSearchParams] = useSearchParams();
   const [sortBy, setSortBy] = useState("new");
   const [currentPage, setCurrentPage] = useState(1);
@@ -131,7 +131,11 @@ const Blogs = () => {
 
         {/* Blog Grid */}
         <div className="grid">
-          {paginatedBlogs.length > 0 ? (
+          {loading ? (
+            [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+              <BlogCardSkeleton key={i} />
+            ))
+          ) : paginatedBlogs.length > 0 ? (
             paginatedBlogs.map((blog) => (
               <BlogCard key={blog._id} blog={blog} />
             ))

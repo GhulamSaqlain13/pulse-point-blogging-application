@@ -11,6 +11,7 @@ const AddWrapper = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState({});
   const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState("light");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -38,6 +39,8 @@ const AddWrapper = () => {
         setMode,
         blogs,
         setBlogs,
+        loading,
+        setLoading,
         searchQuery,
         setSearchQuery,
       }}

@@ -15,22 +15,31 @@ import {
   BusinessIcon,
   SportsIcon,
   EconomyIcon,
+  BlogCardSkeleton,
+  TrendCardSkeleton,
+  SideCardSkeleton,
+  AuthorCardSkeleton,
+  FeatureSkeleton,
 } from "../ui";
 import Button from "../ui/Button";
 
 const Home = () => {
-  const { blogs } = useContext(Context);
+  const { blogs, loading } = useContext(Context);
   const [authors, setAuthors] = useState([]);
+  const [authorsLoading, setAuthorsLoading] = useState(true);
   const scrollerRef = useRef(null);
 
   // Fetch authors from API
   useEffect(() => {
     const fetchAuthors = async () => {
+      setAuthorsLoading(true);
       try {
         const { data } = await api.get("/api/v1/user/authors");
         setAuthors(data.authors || []);
       } catch (error) {
         console.log("Error fetching authors:", error);
+      } finally {
+        setAuthorsLoading(false);
       }
     };
     fetchAuthors();
@@ -54,7 +63,78 @@ const Home = () => {
     }
   };
 
-  // Show loading/empty state if no blogs
+  // Show skeleton while loading
+  if (loading) {
+    return (
+      <div className="page">
+        {/* Hero Skeleton */}
+        <div className="wrap hero">
+          <div className="hero-grid">
+            <FeatureSkeleton />
+            <div className="side-stack">
+              <SideCardSkeleton />
+              <SideCardSkeleton />
+              <div className="newsletter-mini">
+                <h3>Stay in the loop</h3>
+                <p>Get weekly highlights and exclusive stories in your inbox.</p>
+                <div className="inline-form">
+                  <input type="email" placeholder="your@email.com" disabled />
+                  <Button variant="accent" disabled>→</Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Trending Skeleton */}
+        <div className="wrap section" style={{ paddingTop: "56px" }}>
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">This week</div>
+              <h2>Trending now</h2>
+            </div>
+          </div>
+          <div className="scroller">
+            {[1, 2, 3, 4].map((i) => (
+              <TrendCardSkeleton key={i} />
+            ))}
+          </div>
+        </div>
+
+        {/* Latest Blogs Skeleton */}
+        <div className="wrap section" style={{ paddingTop: 0 }}>
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Fresh off the press</div>
+              <h2>Latest blogs</h2>
+            </div>
+          </div>
+          <div className="grid">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <BlogCardSkeleton key={i} />
+            ))}
+          </div>
+        </div>
+
+        {/* Authors Skeleton */}
+        <div className="wrap section" style={{ paddingTop: 0 }}>
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">The voices</div>
+              <h2>Popular authors</h2>
+            </div>
+          </div>
+          <div className="authors-grid">
+            {[1, 2, 3, 4].map((i) => (
+              <AuthorCardSkeleton key={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Show empty state if no blogs after loading
   if (!blogs || blogs.length === 0) {
     return (
       <div className="page">
@@ -188,30 +268,30 @@ const Home = () => {
       </div>
 
       {/* Popular Authors Section */}
-      {authors && authors.length > 0 && (
-        <div className="wrap section" style={{ paddingTop: 0 }}>
-          <div className="section-head">
-            <div>
-              <div className="eyebrow">The voices</div>
-              <h2>Popular authors</h2>
-            </div>
-            <Link className="link-arrow" to="/authors">
-              All authors →
-            </Link>
+      <div className="wrap section" style={{ paddingTop: 0 }}>
+        <div className="section-head">
+          <div>
+            <div className="eyebrow">The voices</div>
+            <h2>Popular authors</h2>
           </div>
-          <div className="authors-grid">
-            {authors.slice(0, 4).map((author) => (
+          <Link className="link-arrow" to="/authors">
+            All authors →
+          </Link>
+        </div>
+        <div className="authors-grid">
+          {authorsLoading ? (
+            [1, 2, 3, 4].map((i) => <AuthorCardSkeleton key={i} />)
+          ) : authors.length > 0 ? (
+            authors.slice(0, 4).map((author) => (
               <AuthorCard
                 key={author._id}
                 author={author}
-                blogCount={
-                  blogs.filter((b) => b.createdBy === author._id).length
-                }
+                blogCount={blogs.filter((b) => b.createdBy === author._id).length}
               />
-            ))}
-          </div>
+            ))
+          ) : null}
         </div>
-      )}
+      </div>
 
       {/* Categories to Explore Section */}
       <div className="wrap section" style={{ paddingTop: 0 }}>

@@ -42,30 +42,37 @@ const AppLayout = () => {
 };
 
 const App = () => {
-  const { setUser, isAuthenticated, setIsAuthenticated, user, setBlogs } =
+  const { setUser, setIsAuthenticated, setBlogs, setLoading } =
     useContext(Context);
   useEffect(() => {
-    const fetchUser = async () => {
+    const fetchData = async () => {
+      setLoading(true);
       try {
-        const { data } = await api.get("/api/v1/user/myprofile");
-        setUser(data.user);
-        setIsAuthenticated(true);
+        const [userRes, blogsRes] = await Promise.allSettled([
+          api.get("/api/v1/user/myprofile"),
+          api.get("/api/v1/blog/all"),
+        ]);
+
+        if (userRes.status === "fulfilled") {
+          setUser(userRes.value.data.user);
+          setIsAuthenticated(true);
+        } else {
+          setIsAuthenticated(false);
+          setUser({});
+        }
+
+        if (blogsRes.status === "fulfilled") {
+          setBlogs(blogsRes.value.data.allBlogs);
+        } else {
+          setBlogs([]);
+        }
       } catch (error) {
         console.log(error);
-        setIsAuthenticated(false);
-        setUser({});
+      } finally {
+        setLoading(false);
       }
     };
-    const fetchBlogs = async () => {
-      try {
-        const { data } = await api.get("/api/v1/blog/all");
-        setBlogs(data.allBlogs);
-      } catch (error) {
-        setBlogs([]);
-      }
-    };
-    fetchUser();
-    fetchBlogs();
+    fetchData();
   }, []); // Run only once on mount
   return (
     <BrowserRouter>

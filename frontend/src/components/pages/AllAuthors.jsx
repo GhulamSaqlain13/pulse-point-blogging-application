@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Context } from "../../main";
 import api from "../../config/axios";
-import { AuthorCard } from "../ui";
+import { AuthorCard, AuthorCardSkeleton } from "../ui";
 
 const AllAuthors = () => {
   const [authors, setAuthors] = useState([]);
@@ -37,8 +37,10 @@ const AllAuthors = () => {
       {/* Authors Grid */}
       <div className="wrap section" style={{ paddingTop: "20px" }}>
         {loading ? (
-          <div className="empty">
-            <p>Loading authors...</p>
+          <div className="authors-grid">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+              <AuthorCardSkeleton key={i} />
+            ))}
           </div>
         ) : authors && authors.length > 0 ? (
           <div className="authors-grid">
