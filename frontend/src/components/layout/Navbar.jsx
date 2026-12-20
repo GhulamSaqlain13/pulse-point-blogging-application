@@ -4,12 +4,14 @@ import { Context } from "../../main";
 import axios from "axios";
 import toast from "react-hot-toast";
 import Button from "../ui/Button";
+import Logo from "../ui/Logo";
+import { SunIcon, MoonIcon } from "../ui/Icons";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { mode, setMode, isAuthenticated, setIsAuthenticated, user } =
+  const { mode, setMode, isAuthenticated, setIsAuthenticated, user, searchQuery, setSearchQuery } =
     useContext(Context);
 
   const isDashboard = location.pathname === "/dashboard";
@@ -27,7 +29,7 @@ const Navbar = () => {
     e.preventDefault();
     try {
       const { data } = await axios.get(
-        "http://localhost:4000/api/v1/user/logout",
+        "http://localhost:8000/api/v1/user/logout",
         { withCredentials: true }
       );
       setIsAuthenticated(false);
@@ -43,9 +45,7 @@ const Navbar = () => {
   return (
     <header className="nav" id="nav">
       <div className="wrap">
-        <Link className="logo" to="/">
-          <span className="mark">Z</span>Zeta<span>Blog</span>
-        </Link>
+        <Logo />
 
         <nav className="nav-links">
           <NavLink
@@ -87,11 +87,21 @@ const Navbar = () => {
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
-            <input placeholder="Search stories..." />
+            <input
+              placeholder="Search stories..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                // Navigate to blogs page when user starts typing
+                if (e.target.value && location.pathname !== "/blogs") {
+                  navigate("/blogs");
+                }
+              }}
+            />
           </label>
 
           <Button icon onClick={toggleTheme} aria-label="Toggle theme">
-            {mode === "dark" ? "☀" : "🌙"}
+            {mode === "dark" ? <SunIcon /> : <MoonIcon />}
           </Button>
 
           {isAuthenticated && user?.role === "Author" && (

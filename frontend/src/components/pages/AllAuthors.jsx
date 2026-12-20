@@ -12,7 +12,7 @@ const AllAuthors = () => {
     const fetchAuthors = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4000/api/v1/user/authors",
+          "http://localhost:8000/api/v1/user/authors",
           { withCredentials: true }
         );
         setAuthors(data.authors);
@@ -32,7 +32,7 @@ const AllAuthors = () => {
         <div className="eyebrow">Community</div>
         <h1>Meet the people behind the stories.</h1>
         <p>
-          Every author on ZetaBlog writes from experience. Follow the ones you
+          Every author on Pulse Point writes from experience. Follow the ones you
           like and never miss a post.
         </p>
       </div>

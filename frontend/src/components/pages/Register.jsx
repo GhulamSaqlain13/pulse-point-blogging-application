@@ -4,6 +4,8 @@ import { Context } from "../../main";
 import axios from "axios";
 import toast from "react-hot-toast";
 import Button from "../ui/Button";
+import Logo from "../ui/Logo";
+import { UploadIcon } from "../ui/Icons";
 
 const Register = () => {
   const [name, setName] = useState("");
@@ -41,7 +43,7 @@ const Register = () => {
 
     try {
       const { data } = await axios.post(
-        "http://localhost:4000/api/v1/user/register",
+        "http://localhost:8000/api/v1/user/register",
         formData,
         {
           withCredentials: true,
@@ -66,18 +68,21 @@ const Register = () => {
         <div className="auth-visual">
           <img
             src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800"
-            alt="Join ZetaBlog"
+            alt="Join Pulse Point"
           />
           <blockquote>
             "Start writing. Someone out there needs to read exactly what you
             know."
-            <cite>— Join the ZetaBlog community</cite>
+            <cite>— Join the Pulse Point community</cite>
           </blockquote>
         </div>
 
         {/* Form Side */}
         <div className="auth-form">
           <form onSubmit={handleRegister}>
+            <div style={{ marginBottom: "24px" }}>
+              <Logo />
+            </div>
             <h1>Create account</h1>
             <p className="sub">Read as a Reader, or publish as an Author.</p>
 
@@ -159,31 +164,33 @@ const Register = () => {
               </div>
             </div>
 
-            <label className="upload">
-              <span className="ic">⇪</span>
-              <span>
-                <b style={{ color: "var(--ink)" }}>
-                  {avatarPreview ? "Avatar selected" : "Upload avatar"}
-                </b>
-                <br />
-                PNG or JPG, up to 2MB
-              </span>
-              <input type="file" hidden onChange={changeAvatarHandler} />
-            </label>
+            <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+              <label className="upload" style={{ flex: 1, marginBottom: 0 }}>
+                <span className="ic"><UploadIcon size={18} /></span>
+                <span>
+                  <b style={{ color: "var(--ink)" }}>
+                    {avatarPreview ? "Avatar selected" : "Upload avatar"}
+                  </b>
+                  <br />
+                  PNG or JPG, up to 2MB
+                </span>
+                <input type="file" hidden onChange={changeAvatarHandler} />
+              </label>
 
-            {avatarPreview && (
-              <img
-                src={avatarPreview}
-                alt="Preview"
-                style={{
-                  width: "60px",
-                  height: "60px",
-                  borderRadius: "50%",
-                  objectFit: "cover",
-                  marginTop: "10px",
-                }}
-              />
-            )}
+              {avatarPreview && (
+                <img
+                  src={avatarPreview}
+                  alt="Preview"
+                  style={{
+                    width: "56px",
+                    height: "56px",
+                    borderRadius: "50%",
+                    objectFit: "cover",
+                    border: "3px solid var(--accent)",
+                  }}
+                />
+              )}
+            </div>
 
             <Button
               variant="primary"

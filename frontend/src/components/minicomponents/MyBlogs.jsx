@@ -14,7 +14,7 @@ const MyBlogs = () => {
     const fetchMyBlogs = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4000/api/v1/blog/myblogs",
+          "http://localhost:8000/api/v1/blog/myblogs",
           { withCredentials: true }
         );
         setMyBlogs(data.blogs);
@@ -30,7 +30,7 @@ const MyBlogs = () => {
   const deleteBlogHandler = async (id) => {
     try {
       const res = await axios.delete(
-        `http://localhost:4000/api/v1/blog/delete/${id}`,
+        `http://localhost:8000/api/v1/blog/delete/${id}`,
         { withCredentials: true }
       );
       toast.success(res.data.message);
@@ -109,10 +109,12 @@ const MyBlogs = () => {
                     <span className="status pub">Published</span>
                   </td>
                   <td className="hide-sm">
-                    {new Date(blog.createdAt).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                    })}
+                    {blog.createdAt
+                      ? new Date(blog.createdAt).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                        })
+                      : "—"}
                   </td>
                   <td>
                     <div className="row-actions">

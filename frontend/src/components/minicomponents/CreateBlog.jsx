@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import Button from "../ui/Button";
+import { ImageIcon } from "../ui/Icons";
 
 const CreateBlog = () => {
   const [category, setCategory] = useState("");
@@ -54,7 +55,7 @@ const CreateBlog = () => {
 
     try {
       const { data } = await axios.post(
-        "http://localhost:4000/api/v1/blog/post",
+        "http://localhost:8000/api/v1/blog/post",
         formData,
         {
           withCredentials: true,
@@ -153,7 +154,7 @@ const CreateBlog = () => {
           <div className="panel" style={{ marginTop: "24px" }}>
             <h2>Cover Image</h2>
             <label className="upload">
-              <span className="ic">🖼</span>
+              <span className="ic"><ImageIcon size={18} /></span>
               <span>
                 <b style={{ color: "var(--ink)" }}>
                   {mainImagePreview ? "Image selected" : "Upload cover image"}
@@ -216,7 +217,7 @@ const CreateBlog = () => {
                   />
                 </div>
                 <label className="upload">
-                  <span className="ic">🖼</span>
+                  <span className="ic"><ImageIcon size={18} /></span>
                   <span>
                     {previewState ? "Image selected" : "Add section image"}
                   </span>

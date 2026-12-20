@@ -4,6 +4,7 @@ import { Context } from "../../main";
 import axios from "axios";
 import toast from "react-hot-toast";
 import Button from "../ui/Button";
+import Logo from "../ui/Logo";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -17,7 +18,7 @@ const Login = () => {
     e.preventDefault();
     try {
       const { data } = await axios.post(
-        "http://localhost:4000/api/v1/user/login",
+        "http://localhost:8000/api/v1/user/login",
         { email, password, role },
         {
           withCredentials: true,
@@ -48,13 +49,16 @@ const Login = () => {
           />
           <blockquote>
             "The best stories are the ones you can't stop thinking about."
-            <cite>— Welcome back to ZetaBlog</cite>
+            <cite>— Welcome back to Pulse Point</cite>
           </blockquote>
         </div>
 
         {/* Form Side */}
         <div className="auth-form">
           <form onSubmit={handleLogin}>
+            <div style={{ marginBottom: "24px" }}>
+              <Logo />
+            </div>
             <h1>Welcome back</h1>
             <p className="sub">Log in to keep reading and writing.</p>
 

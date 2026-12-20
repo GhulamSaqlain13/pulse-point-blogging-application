@@ -96,6 +96,8 @@
   flex-direction: column;
   cursor: pointer;
   transition: transform 0.25s, box-shadow 0.25s;
+  text-decoration: none;
+  color: inherit;
 }
 
 .card:hover {
@@ -263,6 +265,16 @@
 .scroll-btns {
   display: flex;
   gap: 8px;
+}
+
+.scroll-btns .btn {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.scroll-btns .btn:hover {
+  background: var(--accent);
+  color: #fff;
 }
 
 /* Categories strip */

@@ -1,19 +1,48 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Context } from "../../main";
 import { BlogCard, CategoryPill, categories } from "../ui";
 
 const Blogs = () => {
-  const { blogs } = useContext(Context);
-  const [activeCategory, setActiveCategory] = useState("All");
+  const { blogs, searchQuery, setSearchQuery } = useContext(Context);
+  const [searchParams, setSearchParams] = useSearchParams();
   const [sortBy, setSortBy] = useState("new");
   const [currentPage, setCurrentPage] = useState(1);
   const blogsPerPage = 9;
 
-  // Filter by category
+  // Get category from URL or default to "All"
+  const activeCategory = searchParams.get("category") || "All";
+
+  const setActiveCategory = (category) => {
+    if (category === "All") {
+      setSearchParams({});
+    } else {
+      setSearchParams({ category });
+    }
+    setCurrentPage(1);
+  };
+
+  // Reset to page 1 when search query changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, activeCategory]);
+
+  // Filter by search query first
+  const searchFilteredBlogs = searchQuery
+    ? blogs.filter(
+        (blog) =>
+          blog.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          blog.intro?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          blog.category?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          blog.authorName?.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : blogs;
+
+  // Then filter by category
   const filteredBlogs =
     activeCategory === "All"
-      ? blogs
-      : blogs.filter((blog) => blog.category === activeCategory);
+      ? searchFilteredBlogs
+      : searchFilteredBlogs.filter((blog) => blog.category === activeCategory);
 
   // Sort blogs
   const sortedBlogs = [...filteredBlogs].sort((a, b) => {
@@ -39,7 +68,7 @@ const Blogs = () => {
         <div className="eyebrow">The archive</div>
         <h1>Stories on travel, tech, business and everything between.</h1>
         <p>
-          Browse every post from the ZetaBlog community. Filter by category or
+          Browse every post from the Pulse Point community. Filter by category or
           search by title.
         </p>
       </div>
@@ -47,17 +76,45 @@ const Blogs = () => {
       <div className="wrap">
         {/* Toolbar */}
         <div className="toolbar">
-          <div className="cats" style={{ padding: 0 }}>
+          <div className="cats" style={{ padding: 0, flexWrap: "wrap", gap: "0.5rem" }}>
+            {searchQuery && (
+              <span
+                className="search-indicator"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                  padding: "0.25rem 0.75rem",
+                  background: "var(--accent)",
+                  color: "white",
+                  borderRadius: "1rem",
+                  fontSize: "0.875rem",
+                }}
+              >
+                Searching: "{searchQuery}"
+                <button
+                  onClick={() => setSearchQuery("")}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: "white",
+                    cursor: "pointer",
+                    padding: 0,
+                    fontSize: "1rem",
+                    lineHeight: 1,
+                  }}
+                  aria-label="Clear search"
+                >
+                  ×
+                </button>
+              </span>
+            )}
             {categories.map((cat) => (
               <CategoryPill
                 key={cat.name}
                 name={cat.name}
-                icon={cat.icon}
                 active={activeCategory === cat.name}
-                onClick={(name) => {
-                  setActiveCategory(name);
-                  setCurrentPage(1);
-                }}
+                onClick={setActiveCategory}
                 showCount={false}
               />
             ))}
@@ -80,7 +137,20 @@ const Blogs = () => {
             ))
           ) : (
             <div className="empty">
-              <p>No blogs found in this category.</p>
+              <p>
+                {searchQuery
+                  ? `No blogs found for "${searchQuery}".`
+                  : "No blogs found in this category."}
+              </p>
+              {searchQuery && (
+                <button
+                  className="btn"
+                  onClick={() => setSearchQuery("")}
+                  style={{ marginTop: "1rem" }}
+                >
+                  Clear search
+                </button>
+              )}
             </div>
           )}
         </div>

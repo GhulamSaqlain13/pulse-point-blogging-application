@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import Button from "../ui/Button";
+import { ImageIcon, EyeIcon, CopyIcon } from "../ui/Icons";
 
 const UpdateBlog = () => {
   const { id } = useParams();
@@ -31,7 +32,7 @@ const UpdateBlog = () => {
     const fetchBlog = async () => {
       try {
         const { data } = await axios.get(
-          `http://localhost:4000/api/v1/blog/singleblog/${id}`,
+          `http://localhost:8000/api/v1/blog/singleblog/${id}`,
           { withCredentials: true }
         );
         setTitle(data.blog.title || "");
@@ -88,7 +89,7 @@ const UpdateBlog = () => {
 
     try {
       const { data } = await axios.put(
-        `http://localhost:4000/api/v1/blog/update/${id}`,
+        `http://localhost:8000/api/v1/blog/update/${id}`,
         updatedBlog,
         { withCredentials: true }
       );
@@ -195,7 +196,7 @@ const UpdateBlog = () => {
                 />
               )}
               <label className="upload">
-                <span className="ic">🖼</span>
+                <span className="ic"><ImageIcon size={18} /></span>
                 <span>Change cover image</span>
                 <input
                   type="file"
@@ -236,7 +237,7 @@ const UpdateBlog = () => {
                 />
               )}
               <label className="upload">
-                <span className="ic">🖼</span>
+                <span className="ic"><ImageIcon size={18} /></span>
                 <span>Change section image</span>
                 <input
                   type="file"
@@ -277,7 +278,7 @@ const UpdateBlog = () => {
                 />
               )}
               <label className="upload">
-                <span className="ic">🖼</span>
+                <span className="ic"><ImageIcon size={18} /></span>
                 <span>Change section image</span>
                 <input
                   type="file"
@@ -318,7 +319,7 @@ const UpdateBlog = () => {
                 />
               )}
               <label className="upload">
-                <span className="ic">🖼</span>
+                <span className="ic"><ImageIcon size={18} /></span>
                 <span>Change section image</span>
                 <input
                   type="file"
@@ -361,11 +362,11 @@ const UpdateBlog = () => {
             <div className="panel" style={{ marginTop: "16px" }}>
               <h2>Quick Actions</h2>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "12px" }}>
-                <Link to={`/blog/${id}`} className="btn" style={{ width: "100%", justifyContent: "flex-start" }}>
-                  👁 Preview Blog
+                <Link to={`/blog/${id}`} className="btn" style={{ width: "100%", justifyContent: "flex-start", gap: "8px" }}>
+                  <EyeIcon size={16} /> Preview Blog
                 </Link>
-                <Button style={{ width: "100%", justifyContent: "flex-start" }}>
-                  📋 Duplicate
+                <Button style={{ width: "100%", justifyContent: "flex-start", gap: "8px" }}>
+                  <CopyIcon size={16} /> Duplicate
                 </Button>
               </div>
             </div>

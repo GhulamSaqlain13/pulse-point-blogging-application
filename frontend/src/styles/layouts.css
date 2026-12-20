@@ -98,9 +98,10 @@
 /* ============ FOOTER ============ */
 footer {
   margin-top: 40px;
-  border-top: 1px solid var(--line);
+  border-top: none;
   padding: 64px 0 28px;
-  background: var(--surface);
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .foot-grid {
@@ -113,7 +114,7 @@ footer h4 {
   font-size: 0.78rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: rgba(255, 255, 255, 0.5);
   margin-bottom: 16px;
   font-family: var(--sans);
 }
@@ -126,7 +127,7 @@ footer ul {
 }
 
 footer ul a {
-  color: var(--ink-2);
+  color: rgba(255, 255, 255, 0.7);
   cursor: pointer;
   transition: color 0.2s;
 }
@@ -136,14 +137,19 @@ footer ul a:hover {
 }
 
 footer .about p {
-  color: var(--ink-2);
+  color: rgba(255, 255, 255, 0.7);
   margin: 14px 0;
   font-size: 0.93rem;
 }
 
 .foot-news .inline-form input {
-  border-color: var(--line);
-  background: var(--bg);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.foot-news .inline-form input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .foot-bottom {
@@ -152,8 +158,8 @@ footer .about p {
   align-items: center;
   margin-top: 48px;
   padding-top: 24px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 0.88rem;
 }
 
@@ -166,16 +172,17 @@ footer .about p {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   display: grid;
   place-items: center;
-  color: var(--ink-2);
+  color: rgba(255, 255, 255, 0.7);
   transition: 0.2s;
 }
 
 .socials a:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 .socials svg {
@@ -205,6 +212,7 @@ footer .about p {
   align-items: flex-end;
   color: #fff;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .feature > img {
@@ -271,6 +279,8 @@ footer .about p {
   border: 1px solid var(--line);
   cursor: pointer;
   transition: 0.2s;
+  text-decoration: none;
+  color: inherit;
 }
 
 .side-card:hover {
@@ -339,6 +349,8 @@ footer .about p {
 .trend {
   scroll-snap-align: start;
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
 .trend .img {
@@ -430,6 +442,116 @@ footer .about p {
   display: block;
   color: var(--ink);
   font-size: 1.05rem;
+}
+
+/* ============ CATEGORY CARDS ============ */
+.category-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  padding: 28px 24px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: 0.25s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--cat-color, var(--accent));
+}
+
+.category-card .cat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 12%, transparent);
+  color: var(--cat-color, var(--accent));
+  margin-bottom: 16px;
+}
+
+.category-card h4 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.category-card p {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* ============ CTA BANNER ============ */
+.cta-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 56px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--bg);
+  overflow: hidden;
+}
+
+.cta-content h2 {
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.cta-content p {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  line-height: 1.7;
+  max-width: 440px;
+  margin-bottom: 28px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.cta-buttons .btn {
+  padding: 14px 28px;
+  font-size: 1rem;
+}
+
+.cta-buttons .btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cta-buttons .btn:not(.primary) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cta-buttons .btn:not(.primary):hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cta-visual {
+  position: relative;
+}
+
+.cta-visual img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
 }
 
 /* ============ PAGE HERO ============ */
@@ -628,7 +750,34 @@ footer .about p {
 .auth {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: calc(100vh - 70px);
+  min-height: 100vh;
+}
+
+.auth-form .logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.auth-form .logo-link .mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+
+.auth-form .logo-link span {
+  color: var(--accent);
 }
 
 .auth-visual {
@@ -958,6 +1107,16 @@ footer .about p {
   .authors-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .category-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cta-banner {
+    grid-template-columns: 1fr;
+    padding: 40px;
+  }
+  .cta-visual {
+    order: -1;
+  }
 }
 
 @media (max-width: 760px) {
@@ -980,11 +1139,31 @@ footer .about p {
   .authors-grid,
   .values,
   .about-grid,
-  .auth {
+  .auth,
+  .category-cards {
     grid-template-columns: 1fr;
   }
+  .cta-banner {
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+  .cta-content h2 {
+    font-size: 1.8rem;
+  }
+  .cta-buttons {
+    flex-direction: column;
+  }
+  .cta-visual img {
+    height: 200px;
+  }
   .auth-visual {
-    min-height: 260px;
+    min-height: 220px;
+  }
+  .auth {
+    min-height: auto;
+  }
+  .auth-form {
+    padding: 32px 20px 48px;
   }
   .foot-grid {
     grid-template-columns: 1fr;

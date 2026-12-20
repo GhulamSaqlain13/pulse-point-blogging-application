@@ -32,7 +32,7 @@ const Chart = () => {
     const fetchMyBlogs = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4000/api/v1/blog/myblogs",
+          "http://localhost:8000/api/v1/blog/myblogs",
           { withCredentials: true }
         );
         setMyBlogs(data.blogs || []);

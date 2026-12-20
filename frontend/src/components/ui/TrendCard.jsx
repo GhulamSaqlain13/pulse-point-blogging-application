@@ -21,10 +21,12 @@ const TrendCard = ({ blog, index }) => {
         <span>{blog.authorName || blog.createdBy?.name}</span>
         <span className="dot"></span>
         <span>
-          {new Date(blog.createdAt).toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-          })}
+          {blog.createdAt
+            ? new Date(blog.createdAt).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+              })
+            : "Recently"}
         </span>
       </div>
     </Link>

@@ -6,3 +6,5 @@ export { default as CategoryPill, categories } from "./CategoryPill";
 export { default as AuthorCard } from "./AuthorCard";
 export { default as TrendCard } from "./TrendCard";
 export { default as SideCard } from "./SideCard";
+export { default as Logo, LogoIcon } from "./Logo";
+export * from "./Icons";

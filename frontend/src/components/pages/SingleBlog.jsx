@@ -1,9 +1,10 @@
 import React, { useState, useContext, useEffect } from "react";
 import { Context } from "../../main";
-import { Navigate, useParams, Link } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import axios from "axios";
 import { Chip, Avatar } from "../ui";
 import Button from "../ui/Button";
+import { TwitterIcon, LinkedInIcon, LinkIcon, BookmarkIcon } from "../ui/Icons";
 
 const SingleBlog = () => {
   const { isAuthenticated } = useContext(Context);
@@ -16,7 +17,7 @@ const SingleBlog = () => {
     const getSingleBlog = async () => {
       try {
         const { data } = await axios.get(
-          `http://localhost:4000/api/v1/blog/singleblog/${id}`,
+          `http://localhost:8000/api/v1/blog/singleblog/${id}`,
           { withCredentials: true }
         );
         setBlog(data.blog);
@@ -71,11 +72,13 @@ const SingleBlog = () => {
           <span>{blog.authorName}</span>
           <span className="dot"></span>
           <span>
-            {new Date(blog.createdAt).toLocaleDateString("en-US", {
-              month: "long",
-              day: "numeric",
-              year: "numeric",
-            })}
+            {blog.createdAt
+              ? new Date(blog.createdAt).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })
+              : "Recently published"}
           </span>
           <span className="dot"></span>
           <span>8 min read</span>
@@ -94,16 +97,16 @@ const SingleBlog = () => {
         {/* Share buttons */}
         <aside className="share">
           <Button icon aria-label="Share on Twitter">
-            𝕏
+            <TwitterIcon />
           </Button>
           <Button icon aria-label="Share on LinkedIn">
-            in
+            <LinkedInIcon />
           </Button>
           <Button icon aria-label="Copy link">
-            🔗
+            <LinkIcon />
           </Button>
           <Button icon aria-label="Bookmark">
-            🔖
+            <BookmarkIcon />
           </Button>
         </aside>
 
@@ -153,7 +156,7 @@ const SingleBlog = () => {
             <div>
               <strong>{blog.authorName}</strong>
               <p style={{ color: "var(--ink-2)", fontSize: "0.9rem", margin: 0 }}>
-                Writer at ZetaBlog. Passionate about sharing knowledge and stories.
+                Writer at Pulse Point. Passionate about sharing knowledge and stories.
               </p>
             </div>
           </div>

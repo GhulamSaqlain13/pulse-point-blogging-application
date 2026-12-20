@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e2552d"/>
+      <stop offset="100%" style="stop-color:#ff6a3d"/>
+    </linearGradient>
+  </defs>
+  <!-- Pulse Mark -->
+  <rect x="0" y="9" width="32" height="32" rx="8" fill="url(#grad)"/>
+  <path d="M4 25 L10 25 L12 19 L16 31 L20 19 L22 25 L28 25" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Text -->
+  <text x="42" y="35" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#17161a">
+    Pulse<tspan fill="#e2552d">Point</tspan>
+  </text>
+</svg>

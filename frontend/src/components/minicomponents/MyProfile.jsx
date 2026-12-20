@@ -69,8 +69,8 @@ const MyProfile = () => {
 
             <dt>Member Since</dt>
             <dd>
-              {user?.createdAt
-                ? new Date(user.createdAt).toLocaleDateString("en-US", {
+              {user?.createdOn
+                ? new Date(user.createdOn).toLocaleDateString("en-US", {
                     month: "long",
                     year: "numeric",
                   })

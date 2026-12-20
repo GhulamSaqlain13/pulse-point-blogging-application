@@ -1,4 +1,5 @@
 import React from "react";
+import { PenIcon, TargetIcon, ChartIcon } from "../ui/Icons";
 
 const About = () => {
   return (
@@ -7,7 +8,7 @@ const About = () => {
       <div className="wrap section">
         <div className="about-grid">
           <div>
-            <div className="eyebrow">About ZetaBlog</div>
+            <div className="eyebrow">About Pulse Point</div>
             <h1
               style={{
                 fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)",
@@ -23,22 +24,23 @@ const About = () => {
                 marginBottom: "14px",
               }}
             >
-              ZetaBlog is an open publishing platform. Readers discover
-              thoughtful posts across six categories, and authors get a clean
-              dashboard to write, publish, and track how their work performs.
+              Pulse Point is an open publishing platform where stories come alive.
+              Whether you're sharing travel adventures, tech insights, business
+              lessons, or lifestyle tips — your voice matters here.
             </p>
             <p style={{ color: "var(--ink-2)", fontSize: "1.08rem" }}>
-              Built on the MERN stack with secure JWT authentication, image
-              uploads, and role-based access for Readers and Authors.
+              We believe great stories deserve a beautiful home. That's why we've
+              created a clean, distraction-free reading experience that puts your
+              content first.
             </p>
             <div className="stats">
               <div className="stat">
                 <b>1.2k</b>
-                <span>Published posts</span>
+                <span>Published stories</span>
               </div>
               <div className="stat">
                 <b>340</b>
-                <span>Authors</span>
+                <span>Writers</span>
               </div>
               <div className="stat">
                 <b>48k</b>
@@ -61,7 +63,7 @@ const About = () => {
         </div>
         <div className="values">
           <div className="value">
-            <div className="ic">✎</div>
+            <div className="ic"><PenIcon size={20} /></div>
             <h3>Writing first</h3>
             <p>
               A distraction-free editor with structured sections, so every post
@@ -69,7 +71,7 @@ const About = () => {
             </p>
           </div>
           <div className="value">
-            <div className="ic">◎</div>
+            <div className="ic"><TargetIcon size={20} /></div>
             <h3>Readers in control</h3>
             <p>
               No noise. Clean typography, light and dark modes, and categories
@@ -77,7 +79,7 @@ const About = () => {
             </p>
           </div>
           <div className="value">
-            <div className="ic">⌁</div>
+            <div className="ic"><ChartIcon size={20} /></div>
             <h3>Insight for authors</h3>
             <p>
               See what is published, what is in draft, and how your stories are
@@ -87,43 +89,35 @@ const About = () => {
         </div>
       </div>
 
-      {/* Tech Stack Section */}
+      {/* Mission Section */}
       <div className="wrap section" style={{ paddingTop: 0 }}>
-        <div className="panel">
-          <h2>Built with modern tech</h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              gap: "20px",
-              marginTop: "20px",
-            }}
-          >
-            <div>
-              <strong style={{ color: "var(--accent)" }}>Frontend</strong>
-              <p style={{ color: "var(--ink-2)", fontSize: "0.9rem" }}>
-                React, React Router, Axios, React Hot Toast
-              </p>
-            </div>
-            <div>
-              <strong style={{ color: "var(--accent)" }}>Backend</strong>
-              <p style={{ color: "var(--ink-2)", fontSize: "0.9rem" }}>
-                Node.js, Express, MongoDB, Mongoose
-              </p>
-            </div>
-            <div>
-              <strong style={{ color: "var(--accent)" }}>Authentication</strong>
-              <p style={{ color: "var(--ink-2)", fontSize: "0.9rem" }}>
-                JWT, bcrypt, HTTP-only cookies
-              </p>
-            </div>
-            <div>
-              <strong style={{ color: "var(--accent)" }}>Storage</strong>
-              <p style={{ color: "var(--ink-2)", fontSize: "0.9rem" }}>
-                Cloudinary for image uploads
-              </p>
-            </div>
-          </div>
+        <div className="panel" style={{ textAlign: "center", padding: "48px" }}>
+          <h2 style={{ marginBottom: "16px" }}>Our Mission</h2>
+          <p style={{ color: "var(--ink-2)", maxWidth: "600px", margin: "0 auto", fontSize: "1.1rem", lineHeight: "1.7" }}>
+            To create a space where thoughtful writing thrives. We connect curious
+            readers with passionate writers across topics that matter — from personal
+            growth to global trends. Every story shared here has the power to inspire,
+            inform, and spark meaningful conversations.
+          </p>
+        </div>
+      </div>
+
+      {/* Join Section */}
+      <div className="wrap section" style={{ paddingTop: 0 }}>
+        <div style={{
+          background: "var(--ink)",
+          color: "var(--bg)",
+          borderRadius: "22px",
+          padding: "48px",
+          textAlign: "center"
+        }}>
+          <h2 style={{ marginBottom: "12px" }}>Ready to start writing?</h2>
+          <p style={{ opacity: 0.8, maxWidth: "500px", margin: "0 auto 24px" }}>
+            Join our community of writers and share your unique perspective with readers worldwide.
+          </p>
+          <a href="/register" className="btn accent" style={{ height: "48px", padding: "0 32px" }}>
+            Create your account
+          </a>
         </div>
       </div>
     </div>

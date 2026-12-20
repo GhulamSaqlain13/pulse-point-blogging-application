@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import "./App.css";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Home from "../src/components/pages/Home";
 import About from "../src/components/pages/About";
 import Blogs from "../src/components/pages/Blogs";
@@ -16,6 +16,31 @@ import { Context } from "./main";
 import axios from "axios";
 import UpdateBlog from "./components/pages/UpdateBlog";
 
+// Layout wrapper to conditionally show Navbar/Footer
+const AppLayout = () => {
+  const location = useLocation();
+  const hideNavFooter = ["/login", "/register"].includes(location.pathname);
+
+  return (
+    <>
+      {!hideNavFooter && <Navbar />}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blog/:id" element={<SingleBlog />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/authors" element={<AllAuthors />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/blog/update/:id" element={<UpdateBlog />} />
+      </Routes>
+      {!hideNavFooter && <Footer />}
+      <Toaster />
+    </>
+  );
+};
+
 const App = () => {
   const { setUser, isAuthenticated, setIsAuthenticated, user, setBlogs } =
     useContext(Context);
@@ -23,7 +48,7 @@ const App = () => {
     const fetchUser = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4000/api/v1/user/myprofile",
+          "http://localhost:8000/api/v1/user/myprofile",
           {
             withCredentials: true,
           }
@@ -39,7 +64,7 @@ const App = () => {
     const fetchBlogs = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4000/api/v1/blog/all",
+          "http://localhost:8000/api/v1/blog/all",
           { withCredentials: true }
         );
         setBlogs(data.allBlogs);
@@ -51,24 +76,9 @@ const App = () => {
     fetchBlogs();
   }, [isAuthenticated, user]);
   return (
-    <>
-      <BrowserRouter>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/blogs" element={<Blogs />} />
-          <Route path="/blog/:id" element={<SingleBlog />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/authors" element={<AllAuthors />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/blog/update/:id" element={<UpdateBlog />} />
-        </Routes>
-        <Footer />
-        <Toaster />
-      </BrowserRouter>
-    </>
+    <BrowserRouter>
+      <AppLayout />
+    </BrowserRouter>
   );
 };
 

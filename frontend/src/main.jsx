@@ -12,6 +12,7 @@ const AddWrapper = () => {
   const [user, setUser] = useState({});
   const [blogs, setBlogs] = useState([]);
   const [mode, setMode] = useState("light");
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Set initial theme on mount
   useEffect(() => {
@@ -37,6 +38,8 @@ const AddWrapper = () => {
         setMode,
         blogs,
         setBlogs,
+        searchQuery,
+        setSearchQuery,
       }}
     >
       <App />

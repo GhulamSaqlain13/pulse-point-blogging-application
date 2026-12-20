@@ -16,7 +16,7 @@ const SideBar = ({ component, setComponent }) => {
     e.preventDefault();
     try {
       const { data } = await axios.get(
-        "http://localhost:4000/api/v1/user/logout",
+        "http://localhost:8000/api/v1/user/logout",
         { withCredentials: true }
       );
       setIsAuthenticated(false);

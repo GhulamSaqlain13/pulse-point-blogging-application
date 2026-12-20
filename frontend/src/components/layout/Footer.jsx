@@ -1,12 +1,10 @@
-import React, { useContext } from "react";
+import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Context } from "../../main";
 import Button from "../ui/Button";
+import Logo from "../ui/Logo";
 
 const Footer = () => {
   const location = useLocation();
-  const { isAuthenticated } = useContext(Context);
-
   const isDashboard = location.pathname === "/dashboard";
 
   if (isDashboard) return null;
@@ -16,12 +14,10 @@ const Footer = () => {
       <div className="wrap">
         <div className="foot-grid">
           <div className="about">
-            <Link className="logo" to="/">
-              <span className="mark">Z</span>Zeta<span>Blog</span>
-            </Link>
+            <Logo variant="light" />
             <p>
-              ZetaBlog is an open publishing platform. Writers share what they
-              know, readers discover something new. Simple, clean, thoughtful.
+              Pulse Point is where stories come alive. Writers share what they
+              know, readers discover something new. Feel the heartbeat.
             </p>
           </div>
 
@@ -77,7 +73,7 @@ const Footer = () => {
         </div>
 
         <div className="foot-bottom">
-          <p>© 2024 ZetaBlog. All rights reserved.</p>
+          <p>© 2024 Pulse Point. All rights reserved.</p>
           <div className="socials">
             <a href="#" aria-label="Twitter">
               <svg
