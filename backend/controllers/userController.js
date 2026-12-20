@@ -76,11 +76,11 @@ export const login = catchAsyncErrors(async (req, res, next) => {
 });
 // logout
 export const logout = catchAsyncErrors((req, res, next) => {
+    const isProduction = process.env.NODE_ENV === "production";
     res.status(200).cookie("token", "", {
         expires: new Date(Date.now()),
         httpOnly: true,
-        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-        secure: process.env.NODE_ENV === "production",
+        ...(isProduction && { sameSite: "none", secure: true }),
     })
         .json({
             success: true,
