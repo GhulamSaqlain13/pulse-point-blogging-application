@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import validator from "validator";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken"
 
 const userSchema = new mongoose.Schema({
@@ -48,8 +48,7 @@ const userSchema = new mongoose.Schema({
     },
     createdOn: {
         type: Date,
-        default: Date.now(),
-
+        default: Date.now,
     },
 })
 userSchema.pre("save", async function () {

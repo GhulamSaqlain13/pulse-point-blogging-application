@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
 
-dotenv.config({ path: "./config/config.env" });
+dotenv.config({ path: "./.env" });
 
 // Define schemas inline to avoid import issues
 const userSchema = new mongoose.Schema({
