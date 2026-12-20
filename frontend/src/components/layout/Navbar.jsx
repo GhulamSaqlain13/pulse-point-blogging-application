@@ -160,7 +160,7 @@ const Navbar = () => {
             Log in
           </Link>
         ) : (
-          <a onClick={handleLogout}>Logout</a>
+          <button onClick={(e) => { setMobileOpen(false); handleLogout(e); }}>Logout</button>
         )}
       </div>
     </header>
