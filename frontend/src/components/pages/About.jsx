@@ -1,65 +1,132 @@
-import React, { useContext } from "react";
-import { Context } from "../../main";
+import React from "react";
 
 const About = () => {
-  const { mode } = useContext(Context);
   return (
-    <article className={mode === "dark" ? "dark-bg about" : "light-bg about"}>
-      <div className="container">
-        <h2>About</h2>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo aut
-          dolor dicta placeat, perferendis fuga eligendi molestias nobis odio
-          quo maxime ipsam, exercitationem ipsum. Eius corporis qui repellat
-          quis ipsam dolores quos illum maxime, quasi cumque itaque ratione
-          exercitationem. Aliquid, autem quasi? Iusto officia, cum minus
-          pariatur aspernatur aut corporis quis vero alias ullam! Ab corrupti
-          quae deserunt tenetur corporis esse quisquam error quas? Id quidem
-          totam, corrupti optio unde numquam harum illo voluptate enim fugiat
-          excepturi officiis blanditiis obcaecati consectetur animi mollitia
-          autem. Enim labore ipsam dolorem, ipsum ipsa velit. Laboriosam vel
-          unde consequuntur odit veniam itaque placeat accusantium, ipsam odio,
-          labore molestias perspiciatis nesciunt cum at sint velit minus
-          provident, cumque eaque voluptatem adipisci quas ab. Possimus, esse!
-        </p>
-        <p>
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quibusdam
-          officia dolorum quo architecto animi mollitia vitae eligendi quia nemo
-          corporis facilis beatae ipsum fugit, quaerat expedita officiis fugiat!
-          Dolore totam consequuntur ea maxime architecto sit cumque excepturi
-          voluptatibus voluptatem nisi.
-        </p>
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae sint
-          ratione odit saepe aperiam, amet doloribus quisquam. Quisquam, dolorum
-          doloremque!
-        </p>
-        <p>
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quam, rem
-          ratione quasi sequi hic dolorem quia, quos quod aliquid laudantium
-          dolore in eveniet, natus illum eius ad quo inventore ipsum! Lorem
-          ipsum dolor sit amet consectetur adipisicing elit. Aperiam culpa
-          provident quam quisquam velit corporis sint mollitia? Perspiciatis
-          corrupti nostrum, at ex voluptatum optio voluptatem labore animi minus
-          nesciunt expedita cupiditate, consequuntur cumque et, sequi incidunt
-          nulla beatae modi porro sapiente unde dolores? At maiores laudantium
-          consequatur quaerat, placeat facilis delectus ipsa incidunt. Eum
-          voluptatem totam voluptates cumque cum ut modi porro, repellendus
-          ratione eveniet earum! Dicta ut magni harum distinctio assumenda aut,
-          eaque doloremque sed facere esse dignissimos doloribus nulla error
-          quibusdam quo! Cum pariatur, quisquam temporibus repellat sint vitae
-          autem ad quo! Animi laborum distinctio placeat illum ipsam!
-        </p>
-        <p>
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorum
-          ullam vitae repudiandae soluta voluptate a odit voluptas dolore nam
-          quasi optio consequatur itaque, mollitia labore sit. Eligendi,
-          doloribus debitis, saepe aspernatur quasi ipsum obcaecati ipsa commodi
-          ea labore ab dolor dolorum voluptatibus adipisci! At nobis minus
-          voluptas fugiat rerum laboriosam.
-        </p>
+    <div className="page">
+      {/* About Grid Section */}
+      <div className="wrap section">
+        <div className="about-grid">
+          <div>
+            <div className="eyebrow">About ZetaBlog</div>
+            <h1
+              style={{
+                fontSize: "clamp(2.2rem, 4.5vw, 3.4rem)",
+                margin: "14px 0 18px",
+              }}
+            >
+              A home for writers who have something worth saying.
+            </h1>
+            <p
+              style={{
+                color: "var(--ink-2)",
+                fontSize: "1.08rem",
+                marginBottom: "14px",
+              }}
+            >
+              ZetaBlog is an open publishing platform. Readers discover
+              thoughtful posts across six categories, and authors get a clean
+              dashboard to write, publish, and track how their work performs.
+            </p>
+            <p style={{ color: "var(--ink-2)", fontSize: "1.08rem" }}>
+              Built on the MERN stack with secure JWT authentication, image
+              uploads, and role-based access for Readers and Authors.
+            </p>
+            <div className="stats">
+              <div className="stat">
+                <b>1.2k</b>
+                <span>Published posts</span>
+              </div>
+              <div className="stat">
+                <b>340</b>
+                <span>Authors</span>
+              </div>
+              <div className="stat">
+                <b>48k</b>
+                <span>Monthly readers</span>
+              </div>
+            </div>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800"
+            alt="Writing desk"
+            style={{ borderRadius: "22px", aspectRatio: "4/5", objectFit: "cover", width: "100%" }}
+          />
+        </div>
       </div>
-    </article>
+
+      {/* Values Section */}
+      <div className="wrap section" style={{ paddingTop: 0 }}>
+        <div className="section-head">
+          <h2>What we care about</h2>
+        </div>
+        <div className="values">
+          <div className="value">
+            <div className="ic">✎</div>
+            <h3>Writing first</h3>
+            <p>
+              A distraction-free editor with structured sections, so every post
+              reads well on any screen.
+            </p>
+          </div>
+          <div className="value">
+            <div className="ic">◎</div>
+            <h3>Readers in control</h3>
+            <p>
+              No noise. Clean typography, light and dark modes, and categories
+              that make finding things easy.
+            </p>
+          </div>
+          <div className="value">
+            <div className="ic">⌁</div>
+            <h3>Insight for authors</h3>
+            <p>
+              See what is published, what is in draft, and how your stories are
+              doing, all from one dashboard.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Tech Stack Section */}
+      <div className="wrap section" style={{ paddingTop: 0 }}>
+        <div className="panel">
+          <h2>Built with modern tech</h2>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+              gap: "20px",
+              marginTop: "20px",
+            }}
+          >
+            <div>
+              <strong style={{ color: "var(--accent)" }}>Frontend</strong>
+              <p style={{ color: "var(--ink-2)", fontSize: "0.9rem" }}>
+                React, React Router, Axios, React Hot Toast
+              </p>
+            </div>
+            <div>
+              <strong style={{ color: "var(--accent)" }}>Backend</strong>
+              <p style={{ color: "var(--ink-2)", fontSize: "0.9rem" }}>
+                Node.js, Express, MongoDB, Mongoose
+              </p>
+            </div>
+            <div>
+              <strong style={{ color: "var(--accent)" }}>Authentication</strong>
+              <p style={{ color: "var(--ink-2)", fontSize: "0.9rem" }}>
+                JWT, bcrypt, HTTP-only cookies
+              </p>
+            </div>
+            <div>
+              <strong style={{ color: "var(--accent)" }}>Storage</strong>
+              <p style={{ color: "var(--ink-2)", fontSize: "0.9rem" }}>
+                Cloudinary for image uploads
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 

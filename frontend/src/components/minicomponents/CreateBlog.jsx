@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
+import Button from "../ui/Button";
 
 const CreateBlog = () => {
   const [category, setCategory] = useState("");
@@ -22,40 +23,13 @@ const CreateBlog = () => {
   const [title, setTitle] = useState("");
   const [published, setPublished] = useState(true);
 
-  const mainImagePreviewHandler = (e) => {
+  const handleImagePreview = (e, setPreview, setImage) => {
     const file = e.target.files[0];
     const reader = new FileReader();
     reader.readAsDataURL(file);
     reader.onload = () => {
-      setMainImagePreview(reader.result);
-      setMainImage(file);
-    };
-  };
-  const paraOneImagePreviewHandler = (e) => {
-    const file = e.target.files[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      setParaOneImagePreview(reader.result);
-      setParaOneImage(file);
-    };
-  };
-  const paraTwoImagePreviewHandler = (e) => {
-    const file = e.target.files[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      setParaTwoImagePreview(reader.result);
-      setParaTwoImage(file);
-    };
-  };
-  const paraThreeImagePreviewHandler = (e) => {
-    const file = e.target.files[0];
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => {
-      setParaThreeImagePreview(reader.result);
-      setParaThreeImage(file);
+      setPreview(reader.result);
+      setImage(file);
     };
   };
 
@@ -67,33 +41,16 @@ const CreateBlog = () => {
     formData.append("mainImage", mainImage);
     formData.append("category", category);
     formData.append("published", published);
-    if (paraOneTitle.length > 0) {
-      formData.append("paraOneTitle", paraOneTitle);
-    }
-    if (paraOneDescription.length > 0) {
-      formData.append("paraOneDescription", paraOneDescription);
-    }
-    if (paraOneImage) {
-      formData.append("paraOneImage", paraOneImage);
-    }
-    if (paraTwoTitle.length > 0) {
-      formData.append("paraTwoTitle", paraTwoTitle);
-    }
-    if (paraTwoDescription.length > 0) {
-      formData.append("paraTwoDescription", paraTwoDescription);
-    }
-    if (paraTwoImage) {
-      formData.append("paraTwoImage", paraTwoImage);
-    }
-    if (paraThreeTitle.length > 0) {
-      formData.append("paraThreeTitle", paraThreeTitle);
-    }
-    if (paraThreeDescription.length > 0) {
-      formData.append("paraThreeDescription", paraThreeDescription);
-    }
-    if (paraThreeImage) {
-      formData.append("paraThreeImage", paraThreeImage);
-    }
+
+    if (paraOneTitle) formData.append("paraOneTitle", paraOneTitle);
+    if (paraOneDescription) formData.append("paraOneDescription", paraOneDescription);
+    if (paraOneImage) formData.append("paraOneImage", paraOneImage);
+    if (paraTwoTitle) formData.append("paraTwoTitle", paraTwoTitle);
+    if (paraTwoDescription) formData.append("paraTwoDescription", paraTwoDescription);
+    if (paraTwoImage) formData.append("paraTwoImage", paraTwoImage);
+    if (paraThreeTitle) formData.append("paraThreeTitle", paraThreeTitle);
+    if (paraThreeDescription) formData.append("paraThreeDescription", paraThreeDescription);
+    if (paraThreeImage) formData.append("paraThreeImage", paraThreeImage);
 
     try {
       const { data } = await axios.post(
@@ -104,6 +61,7 @@ const CreateBlog = () => {
           headers: { "Content-Type": "multipart/form-data" },
         }
       );
+      // Reset form
       setTitle("");
       setIntro("");
       setCategory("");
@@ -123,149 +81,219 @@ const CreateBlog = () => {
       setParaThreeImagePreview("");
       toast.success(data.message);
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Failed to create blog");
     }
   };
 
   return (
-    <section className="create-blog">
-      <h3>CREATE BLOG</h3>
-      <div className="container">
-        <form onSubmit={handleBlog}>
-          <div className="category-box">
-            <label>Category</label>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option value="">Select Blog Category</option>
-              <option value="Lifestyle">Lifestyle</option>
-              <option value="Technology">Technology</option>
-              <option value="Sports">Sports</option>
-              <option value="Travel">Travel</option>
-              <option value="Business">Business</option>
-              <option value="Economy">Economy</option>
-            </select>
-          </div>
-          <input
-            type="text"
-            placeholder="BLOG MAIN TITLE"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <label>BLOG MAIN IMAGE</label>
-            <img
-              src={mainImagePreview ? `${mainImagePreview}` : "/imgPL.webp"}
-              alt="mainImg"
-              className="mainImg"
-            />
-            <input
-              type="file"
-              onChange={mainImagePreviewHandler}
-              style={{ border: "none" }}
-            />
-          </div>
-          <textarea
-            rows="25"
-            className="intro"
-            placeholder="BLOG INTRO..... (Must contain at least 250 characters!)"
-            value={intro}
-            onChange={(e) => setIntro(e.target.value)}
-          />
-          <div className="sub-para">
-            <input
-              type="text"
-              placeholder="Paragraph one title"
-              value={paraOneTitle}
-              onChange={(e) => setParaOneTitle(e.target.value)}
-            />
-            <img
-              src={
-                paraOneImagePreview ? `${paraOneImagePreview}` : "/imgPL.webp"
-              }
-              alt="subParaOneImg"
-            />
-            <input
-              type="file"
-              onChange={paraOneImagePreviewHandler}
-              style={{ border: "none" }}
-            />
-            <textarea
-              rows="10"
-              placeholder="Blog First Sub Paragraph Comes Here..."
-              value={paraOneDescription}
-              onChange={(e) => setParaOneDescription(e.target.value)}
-            />
-          </div>
-          <div className="sub-para">
-            <input
-              type="text"
-              placeholder="Paragraph two title"
-              value={paraTwoTitle}
-              onChange={(e) => setParaTwoTitle(e.target.value)}
-            />
-            <img
-              src={
-                paraTwoImagePreview ? `${paraTwoImagePreview}` : "/imgPL.webp"
-              }
-              alt="subParaTwoImg"
-            />
-            <input
-              type="file"
-              onChange={paraTwoImagePreviewHandler}
-              style={{ border: "none" }}
-            />
-            <textarea
-              rows="10"
-              placeholder="Blog Second Sub Paragraph Comes Here..."
-              value={paraTwoDescription}
-              onChange={(e) => setParaTwoDescription(e.target.value)}
-            />
-          </div>
-          <div className="sub-para">
-            <input
-              type="text"
-              placeholder="Paragraph three title"
-              value={paraThreeTitle}
-              onChange={(e) => setParaThreeTitle(e.target.value)}
-            />
-            <img
-              src={
-                paraThreeImagePreview
-                  ? `${paraThreeImagePreview}`
-                  : "/imgPL.webp"
-              }
-              alt="subParaThreeImg"
-            />
-            <input
-              type="file"
-              onChange={paraThreeImagePreviewHandler}
-              style={{ border: "none" }}
-            />
-            <textarea
-              rows="10"
-              placeholder="Blog Third Sub Paragraph Comes Here..."
-              value={paraThreeDescription}
-              onChange={(e) => setParaThreeDescription(e.target.value)}
-            />
-          </div>
-          <div className="publish-box">
-            <label>Wants to publish now?</label>
-            <select
-              value={published}
-              onChange={(e) => setPublished(e.target.value === "true")}
-            >
-              <option value={true}>Yes</option>
-              <option value={false}>No</option>
-            </select>
-          </div>
-          <button className="create-btn" type="submit">
-            POST BLOG
-          </button>
-        </form>
+    <>
+      <div className="dash-top">
+        <h1>Create Blog</h1>
       </div>
-    </section>
+
+      <div className="create-grid">
+        {/* Main Form */}
+        <form onSubmit={handleBlog}>
+          <div className="panel">
+            <h2>Blog Details</h2>
+
+            <div className="field">
+              <label>Title</label>
+              <input
+                type="text"
+                placeholder="Enter your blog title..."
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="row2">
+              <div className="field">
+                <label>Category</label>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  required
+                >
+                  <option value="">Select category</option>
+                  <option value="Lifestyle">Lifestyle</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Business">Business</option>
+                  <option value="Economy">Economy</option>
+                </select>
+              </div>
+              <div className="field">
+                <label>Publish Status</label>
+                <select
+                  value={published}
+                  onChange={(e) => setPublished(e.target.value === "true")}
+                >
+                  <option value={true}>Publish now</option>
+                  <option value={false}>Save as draft</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="field">
+              <label>Introduction</label>
+              <textarea
+                rows="6"
+                placeholder="Write a compelling introduction (at least 250 characters)..."
+                value={intro}
+                onChange={(e) => setIntro(e.target.value)}
+                required
+              />
+            </div>
+          </div>
+
+          {/* Main Image */}
+          <div className="panel" style={{ marginTop: "24px" }}>
+            <h2>Cover Image</h2>
+            <label className="upload">
+              <span className="ic">🖼</span>
+              <span>
+                <b style={{ color: "var(--ink)" }}>
+                  {mainImagePreview ? "Image selected" : "Upload cover image"}
+                </b>
+                <br />
+                PNG or JPG, recommended 1200x630
+              </span>
+              <input
+                type="file"
+                hidden
+                onChange={(e) =>
+                  handleImagePreview(e, setMainImagePreview, setMainImage)
+                }
+              />
+            </label>
+            {mainImagePreview && (
+              <img
+                src={mainImagePreview}
+                alt="Preview"
+                style={{
+                  width: "100%",
+                  height: "200px",
+                  objectFit: "cover",
+                  borderRadius: "12px",
+                  marginTop: "12px",
+                }}
+              />
+            )}
+          </div>
+
+          {/* Paragraph Sections */}
+          {[1, 2, 3].map((num) => {
+            const titleState = num === 1 ? paraOneTitle : num === 2 ? paraTwoTitle : paraThreeTitle;
+            const setTitleState = num === 1 ? setParaOneTitle : num === 2 ? setParaTwoTitle : setParaThreeTitle;
+            const descState = num === 1 ? paraOneDescription : num === 2 ? paraTwoDescription : paraThreeDescription;
+            const setDescState = num === 1 ? setParaOneDescription : num === 2 ? setParaTwoDescription : setParaThreeDescription;
+            const previewState = num === 1 ? paraOneImagePreview : num === 2 ? paraTwoImagePreview : paraThreeImagePreview;
+            const setPreviewState = num === 1 ? setParaOneImagePreview : num === 2 ? setParaTwoImagePreview : setParaThreeImagePreview;
+            const setImageState = num === 1 ? setParaOneImage : num === 2 ? setParaTwoImage : setParaThreeImage;
+
+            return (
+              <div className="para-block" key={num} style={{ marginTop: "16px" }}>
+                <h4>Section {num} (Optional)</h4>
+                <div className="field">
+                  <label>Section Title</label>
+                  <input
+                    type="text"
+                    placeholder={`Section ${num} title...`}
+                    value={titleState}
+                    onChange={(e) => setTitleState(e.target.value)}
+                  />
+                </div>
+                <div className="field">
+                  <label>Section Content</label>
+                  <textarea
+                    rows="4"
+                    placeholder={`Section ${num} content...`}
+                    value={descState}
+                    onChange={(e) => setDescState(e.target.value)}
+                  />
+                </div>
+                <label className="upload">
+                  <span className="ic">🖼</span>
+                  <span>
+                    {previewState ? "Image selected" : "Add section image"}
+                  </span>
+                  <input
+                    type="file"
+                    hidden
+                    onChange={(e) =>
+                      handleImagePreview(e, setPreviewState, setImageState)
+                    }
+                  />
+                </label>
+                {previewState && (
+                  <img
+                    src={previewState}
+                    alt=""
+                    style={{
+                      height: "100px",
+                      borderRadius: "8px",
+                      marginTop: "10px",
+                    }}
+                  />
+                )}
+              </div>
+            );
+          })}
+
+          <Button
+            variant="primary"
+            type="submit"
+            style={{ width: "100%", height: "48px", marginTop: "24px" }}
+          >
+            {published ? "Publish Blog" : "Save Draft"}
+          </Button>
+        </form>
+
+        {/* Sidebar Tips */}
+        <div>
+          <div className="panel">
+            <h2>Tips</h2>
+            <ul
+              style={{
+                color: "var(--ink-2)",
+                fontSize: "0.9rem",
+                paddingLeft: "20px",
+              }}
+            >
+              <li style={{ marginBottom: "10px" }}>
+                Write a clear, engaging title that captures attention
+              </li>
+              <li style={{ marginBottom: "10px" }}>
+                Introduction should be at least 250 characters
+              </li>
+              <li style={{ marginBottom: "10px" }}>
+                Use high-quality images (1200x630 recommended)
+              </li>
+              <li style={{ marginBottom: "10px" }}>
+                Break content into sections for better readability
+              </li>
+              <li>Save as draft if you need more time to finish</li>
+            </ul>
+          </div>
+
+          <div className="panel" style={{ marginTop: "16px" }}>
+            <h2>Categories</h2>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+              {["Lifestyle", "Technology", "Sports", "Travel", "Business", "Economy"].map(
+                (cat) => (
+                  <span key={cat} className="chip">
+                    {cat}
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 };
 

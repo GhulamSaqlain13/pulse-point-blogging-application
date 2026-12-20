@@ -1,49 +1,67 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Context } from "../../main";
 import axios from "axios";
-import { BeatLoader, BounceLoader } from "react-spinners";
+import { AuthorCard } from "../ui";
 
 const AllAuthors = () => {
   const [authors, setAuthors] = useState([]);
-  const { mode } = useContext(Context);
+  const [loading, setLoading] = useState(true);
+  const { blogs } = useContext(Context);
 
   useEffect(() => {
     const fetchAuthors = async () => {
-      const { data } = await axios.get(
-        "http://localhost:4000/api/v1/user/authors",
-        {
-          withCredentials: true,
-        }
-      );
-      setAuthors(data.authors);
+      try {
+        const { data } = await axios.get(
+          "http://localhost:4000/api/v1/user/authors",
+          { withCredentials: true }
+        );
+        setAuthors(data.authors);
+      } catch (error) {
+        console.error("Failed to fetch authors:", error);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchAuthors();
   }, []);
+
   return (
-    <article
-      className={
-        mode == "dark" ? "dark-bg all-authors" : "light-bg all-authors"
-      }
-    >
-      <h2>ALL AUTHORS</h2>
-      <div className="container">
-        {authors && authors.length > 0 ? (
-          authors.map((element) => {
-            return (
-              <div className="card" key={element._id}>
-                {/* {authors && authors.avatar && ( */}
-                <img src={element.avatar.url} alt="author_avatar" />
-                {/* )} */}
-                <h3>{element.name}</h3>
-                <p>{element.role}</p>
-              </div>
-            );
-          })
+    <div className="page">
+      {/* Page Hero */}
+      <div className="wrap page-hero">
+        <div className="eyebrow">Community</div>
+        <h1>Meet the people behind the stories.</h1>
+        <p>
+          Every author on ZetaBlog writes from experience. Follow the ones you
+          like and never miss a post.
+        </p>
+      </div>
+
+      {/* Authors Grid */}
+      <div className="wrap section" style={{ paddingTop: "20px" }}>
+        {loading ? (
+          <div className="empty">
+            <p>Loading authors...</p>
+          </div>
+        ) : authors && authors.length > 0 ? (
+          <div className="authors-grid">
+            {authors.map((author) => (
+              <AuthorCard
+                key={author._id}
+                author={author}
+                blogCount={
+                  blogs.filter((b) => b.createdBy?._id === author._id).length
+                }
+              />
+            ))}
+          </div>
         ) : (
-          <BeatLoader color="gray" size={50} style={{ padding: "200px 0" }} />
+          <div className="empty">
+            <p>No authors found.</p>
+          </div>
         )}
       </div>
-    </article>
+    </div>
   );
 };
 

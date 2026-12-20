@@ -1,23 +1,28 @@
-import React, { useState } from "react";
-import { useLocation, useNavigate, Link } from "react-router-dom";
+import React, { useState, useContext } from "react";
+import { useLocation, useNavigate, Link, NavLink } from "react-router-dom";
 import { Context } from "../../main";
-import { MdDarkMode } from "react-icons/md";
-import { CiLight } from "react-icons/ci";
-import { useContext } from "react";
-import { RxHamburgerMenu } from "react-icons/rx";
 import axios from "axios";
 import toast from "react-hot-toast";
+import Button from "../ui/Button";
 
 const Navbar = () => {
-  const [show, setShow] = useState(false);
-  const handleNavbar = () => {
-    setShow(!show);
-  };
-
-  const isDashboard = useLocation("http://localhost:5173/dashboard");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
   const { mode, setMode, isAuthenticated, setIsAuthenticated, user } =
     useContext(Context);
-  const navigateTo = useNavigate();
+
+  const isDashboard = location.pathname === "/dashboard";
+
+  const toggleTheme = () => {
+    const newMode = mode === "light" ? "dark" : "light";
+    setMode(newMode);
+    document.documentElement.setAttribute(
+      "data-theme",
+      newMode === "dark" ? "dark" : "light"
+    );
+  };
+
   const handleLogout = async (e) => {
     e.preventDefault();
     try {
@@ -25,100 +30,133 @@ const Navbar = () => {
         "http://localhost:4000/api/v1/user/logout",
         { withCredentials: true }
       );
-      isAuthenticated(false);
+      setIsAuthenticated(false);
       toast.success(data.message);
-      navigateTo("/");
+      navigate("/");
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Logout failed");
     }
   };
+
+  if (isDashboard) return null;
+
   return (
-    <>
-      <section
-        className={
-          isDashboard.pathname === "/dashboard"
-            ? "hideNavbar"
-            : mode === "dark"
-            ? "header dark-navbar"
-            : "header light-navbar"
-        }
-      >
-        <nav>
-          <div className="logo">
-            Zeta<span>Blog</span>
-          </div>
-          <div className={show ? "links show" : "links"}>
-            <ul>
-              <li>
-                <Link to={"/"} onClick={handleNavbar}>
-                  HOME
-                </Link>
-              </li>
-              <li>
-                <Link to={"/blogs"} onClick={handleNavbar}>
-                  BLOGS
-                </Link>
-              </li>
-              <li>
-                <Link to={"/authors"} onClick={handleNavbar}>
-                  ALL AUTHORS
-                </Link>
-              </li>
-              <li>
-                <Link to={"/about"} onClick={handleNavbar}>
-                  ABOUT
-                </Link>
-              </li>
-            </ul>
-            <div className="btns">
-              <button
-                onClick={() =>
-                  mode === "light" ? setMode("dark") : setMode("light")
-                }
-                className={
-                  mode === "light"
-                    ? "mode-btn light-mode"
-                    : "mode-btn dark-mode"
-                }
-              >
-                {mode === "light" ? (
-                  <CiLight className="light-icon" />
-                ) : (
-                  <MdDarkMode className="dark-icon" />
-                )}
-              </button>
-              {isAuthenticated && user.role === "Author" ? (
-                <Link
-                  to={"/dashboard"}
-                  onClick={handleNavbar}
-                  className="dashboard-btn"
-                >
-                  DASHBOARD
-                </Link>
-              ) : (
-                ""
-              )}
-              {!isAuthenticated ? (
-                <Link
-                  to={"/login"}
-                  onClick={handleNavbar}
-                  className="login-btn"
-                >
-                  LOGIN
-                </Link>
-              ) : (
-                <div>
-                  <button className="logout-btn" onClick={handleLogout}>
-                    LOGOUT
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-          <RxHamburgerMenu className="hamburger" onClick={handleNavbar} />
+    <header className="nav" id="nav">
+      <div className="wrap">
+        <Link className="logo" to="/">
+          <span className="mark">Z</span>Zeta<span>Blog</span>
+        </Link>
+
+        <nav className="nav-links">
+          <NavLink
+            to="/"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            Home
+          </NavLink>
+          <NavLink
+            to="/blogs"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            Blogs
+          </NavLink>
+          <NavLink
+            to="/authors"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            Authors
+          </NavLink>
+          <NavLink
+            to="/about"
+            className={({ isActive }) => (isActive ? "active" : "")}
+          >
+            About
+          </NavLink>
         </nav>
-      </section>
-    </>
+
+        <div className="nav-right">
+          <label className="search">
+            <svg
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input placeholder="Search stories..." />
+          </label>
+
+          <Button icon onClick={toggleTheme} aria-label="Toggle theme">
+            {mode === "dark" ? "☀" : "🌙"}
+          </Button>
+
+          {isAuthenticated && user?.role === "Author" && (
+            <Link to="/dashboard" className="btn hide-sm">
+              Dashboard
+            </Link>
+          )}
+
+          {!isAuthenticated ? (
+            <Link to="/login" className="btn primary hide-sm">
+              Log in
+            </Link>
+          ) : (
+            <Button className="hide-sm" onClick={handleLogout}>
+              Logout
+            </Button>
+          )}
+
+          <Button
+            icon
+            className="burger"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Menu"
+          >
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </Button>
+        </div>
+      </div>
+
+      <div className={`mobile-menu ${mobileOpen ? "open" : ""}`}>
+        <Link to="/" onClick={() => setMobileOpen(false)}>
+          Home
+        </Link>
+        <Link to="/blogs" onClick={() => setMobileOpen(false)}>
+          Blogs
+        </Link>
+        <Link to="/authors" onClick={() => setMobileOpen(false)}>
+          Authors
+        </Link>
+        <Link to="/about" onClick={() => setMobileOpen(false)}>
+          About
+        </Link>
+        {isAuthenticated && user?.role === "Author" && (
+          <Link to="/dashboard" onClick={() => setMobileOpen(false)}>
+            Dashboard
+          </Link>
+        )}
+        {!isAuthenticated ? (
+          <Link to="/login" onClick={() => setMobileOpen(false)}>
+            Log in
+          </Link>
+        ) : (
+          <a onClick={handleLogout}>Logout</a>
+        )}
+      </div>
+    </header>
   );
 };
 

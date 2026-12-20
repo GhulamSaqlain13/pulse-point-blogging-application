@@ -3,16 +3,20 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Context } from "../../main";
 import axios from "axios";
 import toast from "react-hot-toast";
+import Button from "../ui/Button";
 
 const Register = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("");
+  const [role, setRole] = useState("Reader");
   const [education, setEducation] = useState("");
   const [avatar, setAvatar] = useState("");
   const [avatarPreview, setAvatarPreview] = useState("");
+
+  const { isAuthenticated } = useContext(Context);
+  const navigate = useNavigate();
 
   const changeAvatarHandler = (e) => {
     const file = e.target.files[0];
@@ -23,8 +27,7 @@ const Register = () => {
       setAvatar(file);
     };
   };
-  const { mode, isAuthenticated } = useContext(Context);
-  const navigateTo = useNavigate();
+
   const handleRegister = async (e) => {
     e.preventDefault();
     const formData = new FormData();
@@ -35,116 +38,168 @@ const Register = () => {
     formData.append("role", role);
     formData.append("education", education);
     formData.append("avatar", avatar);
+
     try {
       const { data } = await axios.post(
         "http://localhost:4000/api/v1/user/register",
         formData,
         {
           withCredentials: true,
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
+          headers: { "Content-Type": "multipart/form-data" },
         }
       );
-      setName("");
-      setEmail("");
-      setPhone("");
-      setPassword("");
-      setRole("");
-      setEducation("");
-      setAvatar("");
-      setAvatarPreview("");
-
       toast.success(data.message);
-      navigateTo("/");
+      navigate("/login");
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Registration failed");
     }
   };
+
   if (isAuthenticated) {
-    return <Navigate to={"/"} />;
+    return <Navigate to="/" />;
   }
 
   return (
-    <article className={mode === "dark" ? "dark-bg" : "light-bg"}>
-      <section className="auth-form">
-        <form onSubmit={handleRegister}>
-          <h1>REGISTER</h1>
-          <select value={role} onChange={(e) => setRole(e.target.value)}>
-            <option value="">SELECT ROLE</option>
-            <option value="Author">AUTHOR</option>
-            <option value="Reader">READER</option>
-          </select>
-          <div>
-            <input
-              type="text"
-              placeholder="Your Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
+    <div className="page">
+      <div className="auth">
+        {/* Visual Side */}
+        <div className="auth-visual">
+          <img
+            src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800"
+            alt="Join ZetaBlog"
+          />
+          <blockquote>
+            "Start writing. Someone out there needs to read exactly what you
+            know."
+            <cite>— Join the ZetaBlog community</cite>
+          </blockquote>
+        </div>
 
-            <input
-              type="email"
-              placeholder="Your Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <input
-              type="number"
-              placeholder="Your Phone"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-            />
+        {/* Form Side */}
+        <div className="auth-form">
+          <form onSubmit={handleRegister}>
+            <h1>Create account</h1>
+            <p className="sub">Read as a Reader, or publish as an Author.</p>
 
-            <input
-              type="password"
-              placeholder="Your Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
-          <select
-            type="text"
-            placeholder="Your Education"
-            value={education}
-            onChange={(e) => setEducation(e.target.value)}
-          >
-            <option value="">SELECT YOUR EDUCATION</option>
-            <option value="Matric">Matric</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Graduation">Graduation</option>
-            <option value="Masters">Masters</option>
-            <option value="PhD">PhD</option>
-          </select>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-            }}
-          >
-            <div className="avatar">
-              <img
-                src={avatarPreview ? `${avatarPreview}` : "/pic.jpg"}
-                alt="avatar"
+            {/* Role Toggle */}
+            <div className="role-toggle">
+              <button
+                type="button"
+                className={role === "Reader" ? "active" : ""}
+                onClick={() => setRole("Reader")}
+              >
+                Reader
+              </button>
+              <button
+                type="button"
+                className={role === "Author" ? "active" : ""}
+                onClick={() => setRole("Author")}
+              >
+                Author
+              </button>
+            </div>
+
+            <div className="row2">
+              <div className="field">
+                <label>Full name</label>
+                <input
+                  type="text"
+                  placeholder="Jane Doe"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="field">
+                <label>Phone</label>
+                <input
+                  type="text"
+                  placeholder="0300 1234567"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="field">
+              <label>Email</label>
+              <input
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
               />
             </div>
-            <input
-              type="file"
-              onChange={changeAvatarHandler}
-              className="avatar_input_tag"
-              style={{ border: "none" }}
-            />
-          </div>
-          <p>
-            Already Registered? <Link to={"/login"}>Login Now</Link>
-          </p>
-          <button className="submit-btn" type="submit">
-            REGISTER
-          </button>
-        </form>
-      </section>
-    </article>
+
+            <div className="row2">
+              <div className="field">
+                <label>Password</label>
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="field">
+                <label>Education</label>
+                <select
+                  value={education}
+                  onChange={(e) => setEducation(e.target.value)}
+                >
+                  <option value="">Select education</option>
+                  <option value="Matric">Matric</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Graduation">Graduation</option>
+                  <option value="Masters">Masters</option>
+                  <option value="PhD">PhD</option>
+                </select>
+              </div>
+            </div>
+
+            <label className="upload">
+              <span className="ic">⇪</span>
+              <span>
+                <b style={{ color: "var(--ink)" }}>
+                  {avatarPreview ? "Avatar selected" : "Upload avatar"}
+                </b>
+                <br />
+                PNG or JPG, up to 2MB
+              </span>
+              <input type="file" hidden onChange={changeAvatarHandler} />
+            </label>
+
+            {avatarPreview && (
+              <img
+                src={avatarPreview}
+                alt="Preview"
+                style={{
+                  width: "60px",
+                  height: "60px",
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  marginTop: "10px",
+                }}
+              />
+            )}
+
+            <Button
+              variant="primary"
+              type="submit"
+              style={{ width: "100%", height: "48px", marginTop: "18px" }}
+            >
+              Create account
+            </Button>
+
+            <p className="auth-switch">
+              Already have an account? <Link to="/login">Log in</Link>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
   );
 };
 
