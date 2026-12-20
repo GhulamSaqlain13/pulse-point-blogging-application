@@ -28,6 +28,17 @@ const IMAGES = {
   user_female_4: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800",
 };
 
+// Sample Reader
+const READER = {
+  name: "Ahmed Hassan",
+  email: "ahmed@gmail.com",
+  phone: 1234567899,
+  role: "Reader",
+  password: "password123",
+  education: "Graduation",
+  avatar: { public_id: "reader_1", url: IMAGES.user_male_2 },
+};
+
 // Sample Authors
 const AUTHORS = [
   {
@@ -255,8 +266,13 @@ const seedDatabase = async () => {
 
     // Clear existing data
     console.log("Clearing existing data...");
-    await User.deleteMany({ role: "Author" });
+    await User.deleteMany({ role: { $in: ["Author", "Reader"] } });
     await Blog.deleteMany({});
+
+    // Create reader
+    console.log("Creating reader...");
+    const reader = await User.create(READER);
+    console.log(`  Created reader: ${reader.name}`);
 
     // Create authors (password will be hashed by schema pre-save hook)
     console.log("Creating authors...");
@@ -298,9 +314,14 @@ const seedDatabase = async () => {
     }
 
     console.log("\n✅ Database seeded successfully!");
+    console.log(`   - 1 reader created`);
     console.log(`   - ${createdAuthors.length} authors created`);
     console.log(`   - ${BLOGS_DATA.length} blogs created`);
-    console.log("\nSample login credentials:");
+    console.log("\n📧 Login Credentials:");
+    console.log("\n   READER:");
+    console.log("   Email: ahmed@gmail.com");
+    console.log("   Password: password123");
+    console.log("\n   AUTHOR:");
     console.log("   Email: gs@gmail.com");
     console.log("   Password: password123");
 
