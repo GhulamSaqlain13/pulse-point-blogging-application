@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✨ MERN Blog
+# ✨ Pulse Point
 
 ### A Modern Full-Stack Blogging Platform
 
