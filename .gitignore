@@ -1,5 +1,7 @@
 # Environment variables
 backend/config/config.env
+backend/.env
+.env
 
 # Dependencies
 node_modules/
