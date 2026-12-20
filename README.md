@@ -123,7 +123,7 @@ A fully functional blog application built with the **MERN** stack. Create, share
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 21+
 - MongoDB Atlas account or local MongoDB
 - Cloudinary account
 
@@ -221,15 +221,6 @@ blogging-website/
 | `DELETE` | `/api/blog/delete/:id` | Delete blog |
 
 </details>
-
-<br>
-
-## 🧪 Demo Credentials
-
-| Role | Email | Password |
-|:-----|:------|:---------|
-| **Author** | `ahmed.khan@example.com` | `Password123` |
-| **Reader** | `zainab.shah@example.com` | `Password123` |
 
 <br>
 
