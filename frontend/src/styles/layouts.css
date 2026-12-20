@@ -100,7 +100,7 @@ footer {
   margin-top: 40px;
   border-top: none;
   padding: 64px 0 28px;
-  background: var(--ink);
+  background: var(--ink-fixed);
   color: rgba(255, 255, 255, 0.85);
 }
 
@@ -499,8 +499,8 @@ footer .about p {
   align-items: center;
   padding: 56px;
   border-radius: 24px;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--ink-fixed);
+  color: #fff;
   overflow: hidden;
 }
 
